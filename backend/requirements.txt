@@ -1,0 +1,17 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+anthropic==0.44.0
+kuzu==0.7.0
+confluent-kafka==2.6.1
+spacy==3.8.4
+gliner==0.2.16
+langgraph==0.2.62
+llama-index==0.12.4
+llama-index-graph-stores-kuzu==0.4.0
+playwright==1.49.1
+python-multipart==0.0.20
+aiofiles==24.1.0
+httpx==0.28.1
+python-dotenv==1.0.1

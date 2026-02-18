@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artemis Hunter — OSINT Intelligence Platform</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header id="header">
+            <div class="header-left">
+                <h1>Artemis Hunter</h1>
+                <span class="subtitle">OSINT Intelligence Analysis</span>
+            </div>
+            <div class="header-right">
+                <label for="analyst-id">Analyst:</label>
+                <input type="text" id="analyst-id" placeholder="Enter analyst ID" value="">
+                <span id="health-status" class="status-indicator">●</span>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div id="main-layout">
+            <!-- Left Panel: Controls -->
+            <aside id="left-panel">
+                <!-- Search -->
+                <section class="panel-section">
+                    <h3>Entity Search</h3>
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search entities...">
+                        <select id="search-type">
+                            <option value="">All Types</option>
+                            <option value="Person">Person</option>
+                            <option value="Organization">Organization</option>
+                            <option value="Location">Location</option>
+                            <option value="Event">Event</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="Financial">Financial</option>
+                        </select>
+                        <button id="search-btn">Search</button>
+                    </div>
+                    <div id="search-results" class="results-list"></div>
+                </section>
+
+                <!-- Ingest -->
+                <section class="panel-section">
+                    <h3>Data Ingest</h3>
+                    <div class="ingest-controls">
+                        <div class="tab-bar">
+                            <button class="tab active" data-tab="url-tab">URL</button>
+                            <button class="tab" data-tab="text-tab">Text</button>
+                            <button class="tab" data-tab="file-tab">File</button>
+                        </div>
+                        <div id="url-tab" class="tab-content active">
+                            <input type="text" id="ingest-url" placeholder="Enter URL to ingest">
+                            <button id="ingest-url-btn">Ingest URL</button>
+                            <button id="scrape-url-btn">Scrape (JS)</button>
+                        </div>
+                        <div id="text-tab" class="tab-content">
+                            <textarea id="ingest-text" placeholder="Paste text content..." rows="4"></textarea>
+                            <input type="text" id="ingest-title" placeholder="Document title">
+                            <button id="ingest-text-btn">Ingest Text</button>
+                        </div>
+                        <div id="file-tab" class="tab-content">
+                            <input type="file" id="ingest-file">
+                            <button id="ingest-file-btn">Upload File</button>
+                        </div>
+                    </div>
+                    <div id="ingest-status" class="status-msg"></div>
+                </section>
+
+                <!-- Entity Detail -->
+                <section class="panel-section">
+                    <h3>Entity Details</h3>
+                    <div id="entity-detail" class="detail-panel">
+                        <p class="placeholder">Click a node to view details</p>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Center: Graph Visualization -->
+            <main id="graph-container">
+                <div id="graph-controls">
+                    <button id="fit-btn" title="Fit graph to view">Fit</button>
+                    <button id="reset-btn" title="Reset layout">Reset</button>
+                    <select id="layout-select">
+                        <option value="cose">Force-directed</option>
+                        <option value="circle">Circle</option>
+                        <option value="grid">Grid</option>
+                        <option value="breadthfirst">Hierarchy</option>
+                    </select>
+                </div>
+                <div id="cy"></div>
+                <div id="graph-legend">
+                    <span class="legend-item"><span class="dot person"></span>Person</span>
+                    <span class="legend-item"><span class="dot organization"></span>Organization</span>
+                    <span class="legend-item"><span class="dot location"></span>Location</span>
+                    <span class="legend-item"><span class="dot event"></span>Event</span>
+                    <span class="legend-item"><span class="dot document"></span>Document</span>
+                    <span class="legend-item"><span class="dot infrastructure"></span>Infrastructure</span>
+                    <span class="legend-item"><span class="dot financial"></span>Financial</span>
+                </div>
+            </main>
+
+            <!-- Right Panel: Query -->
+            <aside id="right-panel">
+                <section class="panel-section">
+                    <h3>Intelligence Query</h3>
+                    <div class="query-input">
+                        <textarea id="query-text" placeholder="Ask a question about the knowledge graph..." rows="3"></textarea>
+                        <button id="query-btn">Analyze</button>
+                    </div>
+                    <div id="query-response" class="response-panel">
+                        <p class="placeholder">Submit a query to see Claude's analysis</p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+    <script src="src/graph.js"></script>
+    <script src="src/query.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>

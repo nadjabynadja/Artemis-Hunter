@@ -1,0 +1,13 @@
+{
+  "name": "artemis-hunter-frontend",
+  "version": "0.1.0",
+  "description": "Artemis Hunter OSINT Intelligence Analysis Platform — Frontend",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve -s . -l 3000",
+    "build": "echo 'Static frontend — no build step required'"
+  },
+  "dependencies": {
+    "cytoscape": "^3.30.4"
+  }
+}
